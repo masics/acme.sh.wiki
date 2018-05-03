@@ -7,20 +7,20 @@ But we can access the NAS via SSH and configure it to renew certs instead of usi
 
 The following guide will use the DNS-01 protocol using the Cloudflare API, where I host my domain. However, since acme.sh supports many DNS services, you can also choose the one you like.
 
-Installation of acme.sh
+## Installation of acme.sh
 $ sudo -i
 $ wget https://github.com/Neilpang/acme.sh/archive/master.tar.gz
 $ tar xvf master.tar.gz
 $ cd acme.sh-master/
 $ ./acme.sh --install --nocron --home /usr/local/share/acme.sh --accountemail "email@gmailcom"
-Configuring DNS
+## Configuring DNS
 For CloudFlare, we will set two environment variables that acme.sh (specifically, the dns_cf script from the dnsapi subdirectory) will read to set the DNS record. You can get your CloudFlare API key here.
 
 export CF_Key="MY_SECRET_KEY_SUCH_SECRET"
 export CF_Email="myemail@example.com"
 In case you use another DNS service, check the dnsapi directory. Instructions for many DNS providers are already included. You can also find instructions on how to add another DNS service there, although that requires some software development skills.
 
-Creating the certificate
+## Creating the certificate
 Now it's time to create the certificate for your domain:
 
 $ cd /usr/local/share/acme.sh
@@ -34,7 +34,7 @@ $ ./acme.sh --issue -d "$CERT_DOMAIN" --dns "$CERT_DNS" \
       --dnssleep 20
 Please note that this will replace your Synology NAS system default certificate directly.
 
-Alternative method that preserves your Synology NAS system default certificate
+## Alternative method that preserves your Synology NAS system default certificate
 $ export CERT_FOLDER="$(find /usr/syno/etc/certificate/_archive/ -maxdepth 1 -mindepth 1 -type d)"
 $ # Make sure $CERT_FOLDER is only one name. Else you have to manually specify the folder.
 $ export CERT_DOMAIN="your-domain.tld"
@@ -48,7 +48,7 @@ $ ./acme.sh  --issue -d "$CERT_DOMAIN" --dns "$CERT_DNS" \
     --dnssleep 20
 Now you can check the DSM control panel - Security - Certificates to see the nominated certificate has been replaced by letsencrypt one. You can now configure to use this one as default and assign to specific services, like vpn, sftp, etc.
 
-Configuring Certificate Renewal
+# Configuring Certificate Renewal
 To auto renew the certificates in the future, you need to configure the cronjob. However, acme.sh seems not properly add tasks to Synology crontab. You have to do this manually.
 
 Configure crontab for root
@@ -99,7 +99,7 @@ if [ ! -z "$PEMFILES" ]; then
 fi
 Now you should be all good.
 
-Fix a broken environment after Synology DSM upgrade
+# Fix a broken environment after Synology DSM upgrade
 $ cd /usr/local/share/acme.sh
 $ ./acme.sh --upgrade --nocron --home /usr/local/share/acme.sh
 or manually add below line into /root/.profile
