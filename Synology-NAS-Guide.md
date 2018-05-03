@@ -1,4 +1,4 @@
-HTTPS certificates for your Synology NAS using acme.sh
+# HTTPS certificates for your Synology NAS using acme.sh
 Since Synology introduced Let's Encrypt, many of us benefit from free SSL.
 
 On the other hand, many of us don't want to expose port 80/443 to the Internet, including opening ports on the router. The alternative is to use the DNS-01 protocol. Sadly the Synology implementation of Let's Encrypt currently (1-Jan-2017) only supports the HTTP-01 method which requires exposing port 80 to the Internet. Also, if the domain of your NAS has an IPv6 AAAA record set, the Synology implementation of Let's Encrypt will fail.
