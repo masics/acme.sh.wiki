@@ -64,39 +64,39 @@ In DSM control panel, open the 'Task Scheduler' and create a new scheduled task 
 General Setting: Task - Update default Cert. User - root
 Schedule: Setup the time according to your acme.sh crontab schedule. For example, 11:00 am of the 2nd day every month.
 Task setting: User-defined-script:
-# Note: The $CERT_FOLDER must be hardcoded here since the running environment is unknown. Don't blindly copy&paste
-# change this sample directory name "AsDFgH" to the name of your Let's Encrypt cert directory
+`# Note: The $CERT_FOLDER must be hardcoded here since the running environment is unknown. Don't blindly copy&paste`
+`# change this sample directory name "AsDFgH" to the name of your Let's Encrypt cert directory`
 
-CERTDIR="AsDFgH"
+`CERTDIR="AsDFgH"`
 
-# do not change anything beyond this line!
+`# do not change anything beyond this line!`
 
-CERTROOTDIR="/usr/syno/etc/certificate"
-PACKAGECERTROOTDIR="/usr/local/etc/certificate"
-FULLCERTDIR="$CERTROOTDIR/_archive/$CERTDIR"
+`CERTROOTDIR="/usr/syno/etc/certificate"`
+`PACKAGECERTROOTDIR="/usr/local/etc/certificate"`
+`FULLCERTDIR="$CERTROOTDIR/_archive/$CERTDIR"`
 
-# find all subdirectories containing cert.pem files
-PEMFILES=$(find $CERTROOTDIR -name cert.pem)
-if [ ! -z "$PEMFILES" ]; then
-        for DIR in $PEMFILES; do
-                # replace all certificates, but not the ones in the _archive folder
-                if [[ $DIR != *"/_archive/"* ]]; then
-                        rsync -avh "$FULLCERTDIR/" "$(dirname $DIR)/"
-                fi
-        done
-fi
+`# find all subdirectories containing cert.pem files`
+`PEMFILES=$(find $CERTROOTDIR -name cert.pem)`
+`if [ ! -z "$PEMFILES" ]; then`
+        `for DIR in $PEMFILES; do`
+                `# replace all certificates, but not the ones in the _archive folder`
+                `if [[ $DIR != *"/_archive/"* ]]; then`
+                        `rsync -avh "$FULLCERTDIR/" "$(dirname $DIR)/"`
+                `fi`
+        `done`
+`fi`
 
-# reload
-/usr/syno/sbin/synoservicectl --reload nginx
+`# reload`
+`/usr/syno/sbin/synoservicectl --reload nginx`
 
-# update and restart all installed packages
-PEMFILES=$(find $PACKAGECERTROOTDIR -name cert.pem)
-if [ ! -z "$PEMFILES" ]; then
-	for DIR in $PEMFILES; do
-		rsync -avh "$FULLCERTDIR/" "$(dirname $DIR)/"
-		/usr/syno/bin/synopkg restart $(echo $DIR | awk -F/ '{print $6}')
-	done
-fi
+`# update and restart all installed packages`
+`PEMFILES=$(find $PACKAGECERTROOTDIR -name cert.pem)`
+`if [ ! -z "$PEMFILES" ]; then`
+	`for DIR in $PEMFILES; do`
+		`rsync -avh "$FULLCERTDIR/" "$(dirname $DIR)/"`
+		`/usr/syno/bin/synopkg restart $(echo $DIR | awk -F/ '{print }')`
+	`done`
+`fi`
 Now you should be all good.
 
 # Fix a broken environment after Synology DSM upgrade
